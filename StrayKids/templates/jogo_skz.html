@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Jogo SKZ — Quiz</title>
+	<link rel="stylesheet" href="../static/css/estilo.css">
+	<style>
+		.quiz{max-width:720px;margin:32px auto;padding:20px}
+		.question{font-size:1.2rem;margin-bottom:12px}
+		.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+		.option{background:#121316;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);cursor:pointer; color: white;}
+		.option.correct{outline:3px solid rgba(229,57,53,0.25)}
+		.option.wrong{opacity:0.6}
+		.controls{margin-top:16px;display:flex;gap:8px;align-items:center}
+		.score{margin-left:auto;color:var(--muted)}
+	</style>
+</head>
+<body>
+	<header class="site-header"><div class="container"><h1>Jogo SKZ</h1><nav><a href="index.html">Início</a></nav></div></header>
+	<main class="container quiz">
+		<div id="game">
+			<div id="questionBox">
+	  <div class="question" id="question">Carregando pergunta...</div>
+	  <div class="options" id="options"></div>
+	</div>
+	<div class="controls">
+	  <button id="nextBtn">Próxima</button>
+	  <button id="restartBtn">Reiniciar</button>
+	  <div class="score" id="score">Pontuação: 0</div>
+	</div>
+	<div id="result" style="margin-top:16px;color:var(--muted)"></div>
+		</div>
+	</main>
+
+	<footer class="site-footer"><div class="container"><p>&copy; Stray Kids fan site</p></div></footer>
+
+	<script>
+		const questions = [
+			{q: 'Em que ano o Stray Kids debutou oficialmente?', a: ['2016','2017','2018','2015'], correct: 2},
+			{q: 'Em qual agência o Stray Kids está?', a: ['SM Entertainment','JYP Entertainment','HYBE','YG Entertainment'], correct: 1},
+			{q: 'Qual trio dentro do grupo escreve e produz muitas músicas (3RACHA)?', a: ['Bang Chan / Changbin / Han','Lee Know / Hyunjin / Felix','Seungmin / I.N / Bang Chan','Felix / Han / Seungmin'], correct: 0},
+			{q: 'Quem é o maknae (o mais jovem) do grupo?', a: ['Seungmin','Felix','Lee Know','I.N'], correct: 3},
+			{q: 'Qual destas NÃO é uma música do Stray Kids?', a: ['Dynamite','Back Door','MIROH','God\'s Menu'], correct: 0},
+			{q: 'Como se chama o fandom oficial do Stray Kids?', a: ['STAY','ARMY','BLINK','ONCE'], correct: 0},
+			{q: 'Quem é o líder do Stray Kids?', a: ['Bang Chan','Hyunjin','Han','Felix'], correct: 0},
+			{q: 'Qual membro é principalmente vocal (não rapper)?', a: ['Changbin','Han','Seungmin','Felix'], correct: 2},
+			{q: 'O que o grupo 3RACHA faz principalmente?', a: ['Coreografias','Escrever e produzir músicas','Gerenciar fã-clubes','Design de roupas'], correct: 1},
+			{q: 'Qual dessas músicas é do Stray Kids?', a: ['Back Door','Boy With Luv','Black Swan','Love Scenario'], correct: 0},
+			{q: 'Qual membro nasceu na Austrália?', a: ['Felix','Bang Chan','Han','Seungmin'], correct: 0},
+			{q: 'Qual música do Stray Kids tem um título que remete a um cardápio/culinária?', a: ["God\'s Menu","Thunderous","Hellevator","My Pace"], correct: 0}
+		];
+
+		let current = 0; let score = 0; let answered = false;
+
+		const questionEl = document.getElementById('question');
+		const optionsEl = document.getElementById('options');
+		const nextBtn = document.getElementById('nextBtn');
+		const restartBtn = document.getElementById('restartBtn');
+		const scoreEl = document.getElementById('score');
+		const resultEl = document.getElementById('result');
+
+		function showQuestion(i){
+			const item = questions[i];
+			questionEl.textContent = (i+1) + '. ' + item.q;
+			optionsEl.innerHTML = '';
+			item.a.forEach((opt, idx) => {
+				const btn = document.createElement('button');
+				btn.className = 'option';
+				btn.textContent = opt;
+				btn.onclick = () => selectOption(idx, item.correct, btn);
+				optionsEl.appendChild(btn);
+			});
+			answered = false; resultEl.textContent = '';
+		}
+
+		function selectOption(idx, correct, btn){
+			if(answered) return;
+			answered = true;
+			const buttons = optionsEl.querySelectorAll('.option');
+			buttons.forEach((b, i) => {
+				if(i === correct) b.classList.add('correct');
+				if(i === idx && i !== correct) b.classList.add('wrong');
+				b.disabled = true;
+			});
+			if(idx === correct){ score += 1; scoreEl.textContent = 'Pontuação: ' + score; resultEl.textContent = 'Correto!'; }
+			else resultEl.textContent = 'Errado — resposta correta: ' + questions[current].a[correct];
+		}
+
+		nextBtn.addEventListener('click', () => {
+			if(!answered){ resultEl.textContent = 'Escolha uma opção antes de continuar.'; return; }
+			current += 1;
+			if(current >= questions.length){ resultEl.textContent = 'Jogo terminado! Sua pontuação final: ' + score; nextBtn.disabled = true; }
+			else showQuestion(current);
+		});
+
+		restartBtn.addEventListener('click', () => { current = 0; score = 0; scoreEl.textContent = 'Pontuação: 0'; nextBtn.disabled = false; showQuestion(0); });
+
+		// Start game
+		showQuestion(0);
+	</script>
+
+</body>
+</html>

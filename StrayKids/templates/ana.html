@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quiz de Bicicletas — Ana</title>
+  <link rel="stylesheet" href="../static/css/estilo.css">
+  <style>
+    .quiz{max-width:900px;margin:28px auto;padding:18px}
+    .question{font-size:1.05rem;margin-bottom:8px}
+    .options{display:block;margin-bottom:12px}
+    .options label{display:block;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--card);margin:4px 0}
+    .controls{margin-top:16px;display:flex;gap:8px;align-items:center}
+    .small{font-size:0.9rem;color:var(--muted)}
+    pre.gabarito{background:var(--card);padding:12px;border-radius:6px;border:1px dashed var(--border);white-space:pre-wrap}
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="container"><h1>Ana — Quiz</h1><nav><a href="index.html">Início</a></nav></div></header>
+
+  <main class="container quiz">
+    <section>
+      <h2>Quiz: Bikes de Grau e Componentes</h2>
+      <form id="quiz-bikes">
+        <ol>
+          <li>
+            <div class="question">1. Qual destas marcas é conhecida por bikes de grau voltadas para street e freestyle?</div>
+            <div class="options">
+              <label><input type="radio" name="b1" value="a" /> a) Gios</label>
+              <label><input type="radio" name="b1" value="b" /> b) Oggi</label>
+              <label><input type="radio" name="b1" value="c" /> c) Vikingx</label>
+              <label><input type="radio" name="b1" value="d" /> d) Hupi</label>
+              <label><input type="radio" name="b1" value="e" /> e) Absolute</label>
+              <label><input type="radio" name="b1" value="f" /> f) Perifa</label>
+              <label><input type="radio" name="b1" value="g" /> g) Todas as anteriores</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">2. A marca Gios é mais famosa por qual tipo de bicicleta?</div>
+            <div class="options">
+              <label><input type="radio" name="b2" value="a" /> a) Mountain bike</label>
+              <label><input type="radio" name="b2" value="b" /> b) Estrada</label>
+              <label><input type="radio" name="b2" value="c" /> c) BMX/Grau</label>
+              <label><input type="radio" name="b2" value="d" /> d) Urbana</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">3. Qual destas marcas nacionais se destaca pelo custo-benefício em bikes de grau?</div>
+            <div class="options">
+              <label><input type="radio" name="b3" value="a" /> a) Hupi</label>
+              <label><input type="radio" name="b3" value="b" /> b) Vikingx</label>
+              <label><input type="radio" name="b3" value="c" /> c) Oggi</label>
+              <label><input type="radio" name="b3" value="d" /> d) Absolute</label>
+              <label><input type="radio" name="b3" value="e" /> e) Perifa</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">4. Shimano é uma marca famosa por:</div>
+            <div class="options">
+              <label><input type="radio" name="b4" value="a" /> a) Quadro de bicicleta</label>
+              <label><input type="radio" name="b4" value="b" /> b) Pedivela, câmbio, freios e componentes em geral</label>
+              <label><input type="radio" name="b4" value="c" /> c) Pneus</label>
+              <label><input type="radio" name="b4" value="d" /> d) Guidão</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">5. Magura é conhecida principalmente por qual tipo de componente?</div>
+            <div class="options">
+              <label><input type="radio" name="b5" value="a" /> a) Suspensão</label>
+              <label><input type="radio" name="b5" value="b" /> b) Freios hidráulicos</label>
+              <label><input type="radio" name="b5" value="c" /> c) Selim</label>
+              <label><input type="radio" name="b5" value="d" /> d) Pneus</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">6. Sobre as bikes de grau, qual característica é mais importante?</div>
+            <div class="options">
+              <label><input type="radio" name="b6" value="a" /> a) Peso leve e quadro resistente</label>
+              <label><input type="radio" name="b6" value="b" /> b) Pneus grandes para estrada</label>
+              <label><input type="radio" name="b6" value="c" /> c) Assento confortável para longas distâncias</label>
+              <label><input type="radio" name="b6" value="d" /> d) Garfo de suspensão longo</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">7. O que é mais indicado em uma bike de grau para manobras de rua?</div>
+            <div class="options">
+              <label><input type="radio" name="b7" value="a" /> a) Freio a disco hidráulico</label>
+              <label><input type="radio" name="b7" value="b" /> b) Freio V-brake ou hidráulico de alta qualidade</label>
+              <label><input type="radio" name="b7" value="c" /> c) Pneus finos de estrada</label>
+              <label><input type="radio" name="b7" value="d" /> d) Quadro de alumínio super leve apenas</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">8. Shimano, Magura e KMC são marcas de:</div>
+            <div class="options">
+              <label><input type="radio" name="b8" value="a" /> a) Quadros</label>
+              <label><input type="radio" name="b8" value="b" /> b) Componentes e peças</label>
+              <label><input type="radio" name="b8" value="c" /> c) Capacetes</label>
+              <label><input type="radio" name="b8" value="d" /> d) Pneus</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">9. Se você quer uma bike de grau resistente para saltos, o que você deve observar no quadro?</div>
+            <div class="options">
+              <label><input type="radio" name="b9" value="a" /> a) Material reforçado (alumínio ou aço cromoly)</label>
+              <label><input type="radio" name="b9" value="b" /> b) Apenas o tamanho do quadro</label>
+              <label><input type="radio" name="b9" value="c" /> c) A cor</label>
+              <label><input type="radio" name="b9" value="d" /> d) Se tem suspensão</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">10. A marca Oggi lançou algumas bikes de grau com:</div>
+            <div class="options">
+              <label><input type="radio" name="b10" value="a" /> a) Freios V-brake e câmbio de 1 velocidade</label>
+              <label><input type="radio" name="b10" value="b" /> b) Freios hidráulicos e geometria reforçada</label>
+              <label><input type="radio" name="b10" value="c" /> c) Pneus slick</label>
+              <label><input type="radio" name="b10" value="d" /> d) Apenas quadro de carbono</label>
+            </div>
+          </li>
+        </ol>
+      </form>
+    </section>
+
+    <section style="margin-top:26px">
+      <h2>Quiz: Freios de Bicicleta</h2>
+      <form id="quiz-freios">
+        <ol>
+          <li>
+            <div class="question">1. Qual é a principal função do freio em uma bicicleta?</div>
+            <div class="options">
+              <label><input type="radio" name="f1" value="a" /> a) Aumentar a velocidade</label>
+              <label><input type="radio" name="f1" value="b" /> b) Reduzir a velocidade ou parar a bike</label>
+              <label><input type="radio" name="f1" value="c" /> c) Sustentar o selim</label>
+              <label><input type="radio" name="f1" value="d" /> d) Ajustar o guidão</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">2. Freios V-brake são:</div>
+            <div class="options">
+              <label><input type="radio" name="f2" value="a" /> a) Hidráulicos</label>
+              <label><input type="radio" name="f2" value="b" /> b) Mecânicos a cabo</label>
+              <label><input type="radio" name="f2" value="c" /> c) Freios a disco</label>
+              <label><input type="radio" name="f2" value="d" /> d) Sem necessidade de manutenção</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">3. Freios hidráulicos oferecem qual vantagem sobre freios mecânicos?</div>
+            <div class="options">
+              <label><input type="radio" name="f3" value="a" /> a) Mais peso</label>
+              <label><input type="radio" name="f3" value="b" /> b) Maior potência e precisão na frenagem</label>
+              <label><input type="radio" name="f3" value="c" /> c) Mais barulho</label>
+              <label><input type="radio" name="f3" value="d" /> d) Não precisam de manutenção nunca</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">4. Magura é conhecida por fabricar principalmente:</div>
+            <div class="options">
+              <label><input type="radio" name="f4" value="a" /> a) Pneus</label>
+              <label><input type="radio" name="f4" value="b" /> b) Freios hidráulicos</label>
+              <label><input type="radio" name="f4" value="c" /> c) Quadros</label>
+              <label><input type="radio" name="f4" value="d" /> d) Correntes</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">5. Qual tipo de freio é mais comum em bikes de grau e BMX?</div>
+            <div class="options">
+              <label><input type="radio" name="f5" value="a" /> a) Freios a disco hidráulico</label>
+              <label><input type="radio" name="f5" value="b" /> b) Freios a tambor</label>
+              <label><input type="radio" name="f5" value="c" /> c) Freios V-brake ou U-brake</label>
+              <label><input type="radio" name="f5" value="d" /> d) Freios de carbono</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">6. Um freio a disco mecânico funciona por:</div>
+            <div class="options">
+              <label><input type="radio" name="f6" value="a" /> a) Cabo que puxa uma pinça sobre o disco</label>
+              <label><input type="radio" name="f6" value="b" /> b) Hidráulica</label>
+              <label><input type="radio" name="f6" value="c" /> c) Gravidade</label>
+              <label><input type="radio" name="f6" value="d" /> d) Magnetismo</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">7. Para manobras de rua e saltos, qual característica é importante nos freios?</div>
+            <div class="options">
+              <label><input type="radio" name="f7" value="a" /> a) Ser leve, preciso e confiável</label>
+              <label><input type="radio" name="f7" value="b" /> b) Ser decorativo</label>
+              <label><input type="radio" name="f7" value="c" /> c) Ser pesado</label>
+              <label><input type="radio" name="f7" value="d" /> d) Não precisar de cabos</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">8. Se um freio hidráulico estiver “mole”, provavelmente é:</div>
+            <div class="options">
+              <label><input type="radio" name="f8" value="a" /> a) Necessário trocar a corrente</label>
+              <label><input type="radio" name="f8" value="b" /> b) Precisa de sangria (retirar bolhas de ar do fluido)</label>
+              <label><input type="radio" name="f8" value="c" /> c) O quadro está torto</label>
+              <label><input type="radio" name="f8" value="d" /> d) Os pneus estão vazios</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">9. Freios U-brake são muito usados em:</div>
+            <div class="options">
+              <label><input type="radio" name="f9" value="a" /> a) Bikes de estrada</label>
+              <label><input type="radio" name="f9" value="b" /> b) BMX e bikes de grau</label>
+              <label><input type="radio" name="f9" value="c" /> c) Mountain bike com suspensão</label>
+              <label><input type="radio" name="f9" value="d" /> d) Bicicletas de passeio</label>
+            </div>
+          </li>
+
+          <li>
+            <div class="question">10. Qual a vantagem de um freio a disco sobre V-brake em condições de chuva?</div>
+            <div class="options">
+              <label><input type="radio" name="f10" value="a" /> a) Menor custo</label>
+              <label><input type="radio" name="f10" value="b" /> b) Maior força de frenagem e melhor performance em molhado</label>
+              <label><input type="radio" name="f10" value="c" /> c) Mais fácil de instalar</label>
+              <label><input type="radio" name="f10" value="d" /> d) Não existe vantagem</label>
+            </div>
+          </li>
+        </ol>
+      </form>
+    </section>
+
+    <div style="margin-top:18px;display:flex;gap:8px;align-items:center">
+      <button id="show-gabarito">Mostrar gabarito (a preencher)</button>
+      <button id="clear-selection">Limpar respostas</button>
+    </div>
+
+    <div id="gabarito" style="margin-top:12px;display:none">
+      <h3>Gabarito (preencha as respostas corretas se desejar)</h3>
+      <pre class="gabarito">Bikes de Grau: 
+1: g
+2: b
+3: c
+4: b
+5: b
+6: a
+7: b
+8: b
+9: a
+10: b
+
+Freios:
+1: b
+2: b
+3: b
+4: b
+5: c
+6: a
+7: a
+8: b
+9: b
+10: b
+      </pre>
+    </div>
+
+  </main>
+
+  <footer class="site-footer"><div class="container"><p class="small">Quiz colocado conforme você enviou. Se quiser correção automática, me diga e eu aplico (use o gabarito acima ou passe outro).</p></div></footer>
+
+  <script>
+    document.getElementById('show-gabarito').addEventListener('click', ()=>{
+      const g = document.getElementById('gabarito'); g.style.display = g.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('clear-selection').addEventListener('click', ()=>{ document.querySelectorAll('input[type=radio]').forEach(i=>i.checked=false); });
+  </script>
+</body>
+</html>
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quiz de Bicicletas — Ana</title>
+  <link rel="stylesheet" href="../static/css/estilo.css">
+  <style>
+    .quiz{max-width:820px;margin:28px auto;padding:18px}
+    .question{font-size:1.05rem;margin-bottom:12px}
+    .options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .option{background:var(--card);color:var(--text);padding:12px;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+    .option.correct{box-shadow:0 0 0 3px rgba(229,57,53,0.14)}
+    .option.wrong{opacity:0.6}
+    .controls{margin-top:16px;display:flex;gap:8px;align-items:center}
+    .score{margin-left:auto;color:var(--muted)}
+    .small{font-size:0.9rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="container"><h1>Ana — Quiz de Bicicletas</h1><nav><a href="index.html">Início</a></nav></div></header>
+
+  <main class="container quiz">
+    <p class="small">Incluí as marcas e peças que você listou — exemplos: gior, hupi, vikingx, oggi, KSW, alfameq, absolute; e componentes/pneus: Shimano, Magura, Vmax, Kenda, Maxxis.</p>
+
+    <div id="questionBox">
+      <div class="question" id="question">Carregando pergunta...</div>
+      <div class="options" id="options"></div>
+    </div>
+
+    <div class="controls">
+      <button id="nextBtn">Próxima</button>
+      <button id="restartBtn">Reiniciar</button>
+      <div class="score" id="score">Pontuação: 0</div>
+    </div>
+
+    <div id="result" style="margin-top:14px;color:var(--muted)"></div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p class="small">Quiz — você pode editar as perguntas em <code>templates/ana.html</code>.</p></div></footer>
+
+  <script>
+    <section>
+      <h2>Quiz: Bikes de Grau e Componentes</h2>
+      <form id="quiz-bikes">
+        <ol>
+          <li>
+            <div class="question">Qual destas marcas é conhecida por bikes de grau voltadas para street e freestyle?</div>
+            <div class="options">
+              <label><input type="radio" name="b1" value="a"> a) Gios</label><br>
+              <label><input type="radio" name="b1" value="b"> b) Oggi</label><br>
+              <label><input type="radio" name="b1" value="c"> c) Vikingx</label><br>
+              <label><input type="radio" name="b1" value="d"> d) Hupi</label><br>
+              <label><input type="radio" name="b1" value="e"> e) Absolute</label><br>
+              <label><input type="radio" name="b1" value="f"> f) Perifa</label><br>
+              <label><input type="radio" name="b1" value="g"> g) Todas as anteriores</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">A marca Gios é mais famosa por qual tipo de bicicleta?</div>
+            <div class="options">
+              <label><input type="radio" name="b2" value="a"> a) Mountain bike</label><br>
+              <label><input type="radio" name="b2" value="b"> b) Estrada</label><br>
+              <label><input type="radio" name="b2" value="c"> c) BMX/Grau</label><br>
+              <label><input type="radio" name="b2" value="d"> d) Urbana</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Qual destas marcas nacionais se destaca pelo custo-benefício em bikes de grau?</div>
+            <div class="options">
+              <label><input type="radio" name="b3" value="a"> a) Hupi</label><br>
+              <label><input type="radio" name="b3" value="b"> b) Vikingx</label><br>
+              <label><input type="radio" name="b3" value="c"> c) Oggi</label><br>
+              <label><input type="radio" name="b3" value="d"> d) Absolute</label><br>
+              <label><input type="radio" name="b3" value="e"> e) Perifa</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Shimano é uma marca famosa por:</div>
+            <div class="options">
+              <label><input type="radio" name="b4" value="a"> a) Quadro de bicicleta</label><br>
+              <label><input type="radio" name="b4" value="b"> b) Pedivela, câmbio, freios e componentes em geral</label><br>
+              <label><input type="radio" name="b4" value="c"> c) Pneus</label><br>
+              <label><input type="radio" name="b4" value="d"> d) Guidão</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Magura é conhecida principalmente por qual tipo de componente?</div>
+            <div class="options">
+              <label><input type="radio" name="b5" value="a"> a) Suspensão</label><br>
+              <label><input type="radio" name="b5" value="b"> b) Freios hidráulicos</label><br>
+              <label><input type="radio" name="b5" value="c"> c) Selim</label><br>
+              <label><input type="radio" name="b5" value="d"> d) Pneus</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Sobre as bikes de grau, qual característica é mais importante?</div>
+            <div class="options">
+              <label><input type="radio" name="b6" value="a"> a) Peso leve e quadro resistente</label><br>
+              <label><input type="radio" name="b6" value="b"> b) Pneus grandes para estrada</label><br>
+              <label><input type="radio" name="b6" value="c"> c) Assento confortável para longas distâncias</label><br>
+              <label><input type="radio" name="b6" value="d"> d) Garfo de suspensão longo</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">O que é mais indicado em uma bike de grau para manobras de rua?</div>
+            <div class="options">
+              <label><input type="radio" name="b7" value="a"> a) Freio a disco hidráulico</label><br>
+              <label><input type="radio" name="b7" value="b"> b) Freio V-brake ou hidráulico de alta qualidade</label><br>
+              <label><input type="radio" name="b7" value="c"> c) Pneus finos de estrada</label><br>
+              <label><input type="radio" name="b7" value="d"> d) Quadro de alumínio super leve apenas</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Shimano, Magura e KMC são marcas de:</div>
+            <div class="options">
+              <label><input type="radio" name="b8" value="a"> a) Quadros</label><br>
+              <label><input type="radio" name="b8" value="b"> b) Componentes e peças</label><br>
+              <label><input type="radio" name="b8" value="c"> c) Capacetes</label><br>
+              <label><input type="radio" name="b8" value="d"> d) Pneus</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Se você quer uma bike de grau resistente para saltos, o que você deve observar no quadro?</div>
+            <div class="options">
+              <label><input type="radio" name="b9" value="a"> a) Material reforçado (alumínio ou aço cromoly)</label><br>
+              <label><input type="radio" name="b9" value="b"> b) Apenas o tamanho do quadro</label><br>
+              <label><input type="radio" name="b9" value="c"> c) A cor</label><br>
+              <label><input type="radio" name="b9" value="d"> d) Se tem suspensão</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">A marca Oggi lançou algumas bikes de grau com:</div>
+            <div class="options">
+              <label><input type="radio" name="b10" value="a"> a) Freios V-brake e câmbio de 1 velocidade</label><br>
+              <label><input type="radio" name="b10" value="b"> b) Freios hidráulicos e geometria reforçada</label><br>
+              <label><input type="radio" name="b10" value="c"> c) Pneus slick</label><br>
+              <label><input type="radio" name="b10" value="d"> d) Apenas quadro de carbono</label>
+            </div>
+          </li>
+        </ol>
+      </form>
+    </section>
+
+    <section style="margin-top:26px">
+      <h2>Quiz: Freios de Bicicleta</h2>
+      <form id="quiz-freios">
+        <ol>
+          <li>
+            <div class="question">Qual é a principal função do freio em uma bicicleta?</div>
+            <div class="options">
+              <label><input type="radio" name="f1" value="a"> a) Aumentar a velocidade</label><br>
+              <label><input type="radio" name="f1" value="b"> b) Reduzir a velocidade ou parar a bike</label><br>
+              <label><input type="radio" name="f1" value="c"> c) Sustentar o selim</label><br>
+              <label><input type="radio" name="f1" value="d"> d) Ajustar o guidão</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Freios V-brake são:</div>
+            <div class="options">
+              <label><input type="radio" name="f2" value="a"> a) Hidráulicos</label><br>
+              <label><input type="radio" name="f2" value="b"> b) Mecânicos a cabo</label><br>
+              <label><input type="radio" name="f2" value="c"> c) Freios a disco</label><br>
+              <label><input type="radio" name="f2" value="d"> d) Sem necessidade de manutenção</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Freios hidráulicos oferecem qual vantagem sobre freios mecânicos?</div>
+            <div class="options">
+              <label><input type="radio" name="f3" value="a"> a) Mais peso</label><br>
+              <label><input type="radio" name="f3" value="b"> b) Maior potência e precisão na frenagem</label><br>
+              <label><input type="radio" name="f3" value="c"> c) Mais barulho</label><br>
+              <label><input type="radio" name="f3" value="d"> d) Não precisam de manutenção nunca</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Magura é conhecida por fabricar principalmente:</div>
+            <div class="options">
+              <label><input type="radio" name="f4" value="a"> a) Pneus</label><br>
+              <label><input type="radio" name="f4" value="b"> b) Freios hidráulicos</label><br>
+              <label><input type="radio" name="f4" value="c"> c) Quadros</label><br>
+              <label><input type="radio" name="f4" value="d"> d) Correntes</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Qual tipo de freio é mais comum em bikes de grau e BMX?</div>
+            <div class="options">
+              <label><input type="radio" name="f5" value="a"> a) Freios a disco hidráulico</label><br>
+              <label><input type="radio" name="f5" value="b"> b) Freios a tambor</label><br>
+              <label><input type="radio" name="f5" value="c"> c) Freios V-brake ou U-brake</label><br>
+              <label><input type="radio" name="f5" value="d"> d) Freios de carbono</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Um freio a disco mecânico funciona por:</div>
+            <div class="options">
+              <label><input type="radio" name="f6" value="a"> a) Cabo que puxa uma pinça sobre o disco</label><br>
+              <label><input type="radio" name="f6" value="b"> b) Hidráulica</label><br>
+              <label><input type="radio" name="f6" value="c"> c) Gravidade</label><br>
+              <label><input type="radio" name="f6" value="d"> d) Magnetismo</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Para manobras de rua e saltos, qual característica é importante nos freios?</div>
+            <div class="options">
+              <label><input type="radio" name="f7" value="a"> a) Ser leve, preciso e confiável</label><br>
+              <label><input type="radio" name="f7" value="b"> b) Ser decorativo</label><br>
+              <label><input type="radio" name="f7" value="c"> c) Ser pesado</label><br>
+              <label><input type="radio" name="f7" value="d"> d) Não precisar de cabos</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Se um freio hidráulico estiver “mole”, provavelmente é:</div>
+            <div class="options">
+              <label><input type="radio" name="f8" value="a"> a) Necessário trocar a corrente</label><br>
+              <label><input type="radio" name="f8" value="b"> b) Precisa de sangria (retirar bolhas de ar do fluido)</label><br>
+              <label><input type="radio" name="f8" value="c"> c) O quadro está torto</label><br>
+              <label><input type="radio" name="f8" value="d"> d) Os pneus estão vazios</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Freios U-brake são muito usados em:</div>
+            <div class="options">
+              <label><input type="radio" name="f9" value="a"> a) Bikes de estrada</label><br>
+              <label><input type="radio" name="f9" value="b"> b) BMX e bikes de grau</label><br>
+              <label><input type="radio" name="f9" value="c"> c) Mountain bike com suspensão</label><br>
+              <label><input type="radio" name="f9" value="d"> d) Bicicletas de passeio</label>
+            </div>
+          </li>
+          <li>
+            <div class="question">Qual a vantagem de um freio a disco sobre V-brake em condições de chuva?</div>
+            <div class="options">
+              <label><input type="radio" name="f10" value="a"> a) Menor custo</label><br>
+              <label><input type="radio" name="f10" value="b"> b) Maior força de frenagem e melhor performance em molhado</label><br>
+              <label><input type="radio" name="f10" value="c"> c) Mais fácil de instalar</label><br>
+              <label><input type="radio" name="f10" value="d"> d) Não existe vantagem</label>
+            </div>
+          </li>
+        </ol>
+      </form>
+    </section>
+
+    <div style="margin-top:18px;display:flex;gap:8px;align-items:center">
+      <button id="show-gabarito">Mostrar gabarito (a preencher)</button>
+      <button id="clear-selection">Limpar respostas</button>
+    </div>
+
+    <div id="gabarito" style="margin-top:12px;display:none">
+      <h3>Gabarito (preencha as respostas corretas se desejar)</h3>
+      <pre class="gabarito">A/CORRETAS: (a ser preenchido)
+Bikes de Grau: 1: ? 2: ? 3: ? 4: ? 5: ? 6: ? 7: ? 8: ? 9: ? 10: ?
+Freios: 1: ? 2: ? 3: ? 4: ? 5: ? 6: ? 7: ? 8: ? 9: ? 10: ?</pre>
+    </div>
+
+  </main>
+
+  <footer class="site-footer"><div class="container"><p class="small">Quiz — as perguntas foram colocadas conforme você enviou. Se quiser que eu adicione correção automática, mande as alternativas corretas (ex.: b1=g, b2=b ...).</p></div></footer>
+
+  <script>
+    document.getElementById('show-gabarito').addEventListener('click', ()=>{
+      const g = document.getElementById('gabarito'); g.style.display = g.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('clear-selection').addEventListener('click', ()=>{ document.querySelectorAll('input[type=radio]').forEach(i=>i.checked=false); });
+  </script>
+</body>
+</html>
+<body>
+  <header class="site-header"><div class="container"><h1>Ana — Quiz de Bicicletas</h1><nav><a href="index.html">Início</a></nav></div></header>
+
+  <main class="container quiz">
+    <p class="small">Teste seus conhecimentos sobre bicicletas: marcas, peças, montagem e preços. Boa sorte!</p>
+    <div id="game">
+      <div id="questionBox">
+        <div class="question" id="question">Carregando pergunta...</div>
+        <div class="options" id="options"></div>
+      </div>
+
+      <div class="controls">
+        <button id="nextBtn">Próxima</button>
+        <button id="restartBtn">Reiniciar</button>
+        <div class="score" id="score">Pontuação: 0</div>
+      </div>
+
+	<!DOCTYPE html>
+	<html lang="pt-br">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>Quiz de Bicicletas — Ana</title>
+		<link rel="stylesheet" href="../static/css/estilo.css">
+		<style>
+			.quiz{max-width:820px;margin:28px auto;padding:18px}
+			.question{font-size:1.1rem;margin-bottom:12px}
+			.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+			.option{background:var(--card);color:var(--text);padding:12px;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+			.option.correct{box-shadow:0 0 0 3px rgba(229,57,53,0.14)}
+			.option.wrong{opacity:0.6}
+			.controls{margin-top:16px;display:flex;gap:8px;align-items:center}
+			.score{margin-left:auto;color:var(--muted)}
+			.small{font-size:0.9rem;color:var(--muted)}
+		</style>
+	</head>
+	<body>
+		<header class="site-header"><div class="container"><h1>Ana — Quiz de Bicicletas</h1><nav><a href="index.html">Início</a></nav></div></header>
+
+		<main class="container quiz">
+			<p class="small">Teste seus conhecimentos sobre bicicletas: marcas, peças, montagem e preços. Boa sorte!</p>
+			<div id="game">
+				<div id="questionBox">
+					<div class="question" id="question">Carregando pergunta...</div>
+					<div class="options" id="options"></div>
+				</div>
+
+				<div class="controls">
+					<button id="nextBtn">Próxima</button>
+					<button id="restartBtn">Reiniciar</button>
+					<div class="score" id="score">Pontuação: 0</div>
+				</div>
+
+				<div id="result" style="margin-top:14px;color:var(--muted)"></div>
+			</div>
+		</main>
+
+		<footer class="site-footer"><div class="container"><p class="small">Quiz criado na página Ana — personalize as perguntas se quiser.</p></div></footer>
+
+		<script>
+			// Perguntas sobre bicicletas (marca, peças, montagem e preço)
+			const questions = [
+				{q: 'Qual destas marcas é conhecida por bicicletas premium de estrada e mountain bike?', a: ['Giant','Schwinn','Trek','Decathlon'], correct: 2},
+				{q: 'Qual peça transfere a força das pernas para a roda traseira?', a: ['Guidão','Pedivela (crankset)','Selim','Freio'], correct: 1},
+				{q: 'Ao montar uma roda em um quadro com eixo QR (quick release), qual o passo correto?', a: ['Apertar o QR ao máximo sem verificar alinhamento','Posicionar a roda no drop-out e fechar o QR ajustando o aperto','Colocar a roda e apertar os raios','Colocar o cubo primeiro e depois o eixo'], correct: 1},
+				{q: 'Qual material costuma ser mais leve e caro para quadros de bicicletas?', a: ['Aço','Alumínio','Fibra de carbono','Titânio'], correct: 2},
+				{q: 'O que é o "cassette" em uma bicicleta?', a: ['O conjunto de coroas dianteiras','O conjunto de engrenagens/travões','O conjunto de engrenagens (pinhões) na roda traseira','O tipo de guidão'], correct: 2},
+				{q: 'Se uma bicicleta tem rodas 29", geralmente ela é qual tipo?', a: ['BMX','Mountain Bike (29er)','Speed (pista)','Fixa'], correct: 1},
+				{q: 'Qual componente ajusta as marchas na traseira?', a: ['Câmbio traseiro (derailleur)','Câmbio dianteiro','Cassete','Pedivela'], correct: 0},
+				{q: 'Qual destas faixas de preço é mais provável para uma bicicleta de entrada (novinha) de marca conhecida?', a: ['R$200 - R$500','R$800 - R$1500','R$3.000 - R$10.000','R$20.000+'], correct: 1},
+				{q: 'Ao comprar pneus, qual medida é importante verificar (exemplo 700x28c)?', a: ['Diâmetro da roda e largura do pneu','Cor do pneu','Material do aro','Quantidade de raios'], correct: 0},
+				{q: 'Qual ferramenta é usada para ajustar os raios da roda?', a: ['Chave de raios (spoke wrench)','Chave Allen','Chave de fenda','Extrator de corrente'], correct: 0},
+				{q: 'Qual pressão está geralmente marcada na lateral do pneu?', a: ['A resistência do material','A pressão recomendada (PSI/bar)','O diâmetro do tubo','O índice de reparos'], correct: 1},
+				{q: 'Ao montar um sistema de transmissão, qual item deve ser instalado entre o pedivela e o quadro?', a: ['Guidão','Bottom bracket (movimento central)','Freio a disco','Selim'], correct: 1}
+			];
+
+			let current = 0;
+			let score = 0;
+			let answered = false;
+
+			const questionEl = document.getElementById('question');
+			const optionsEl = document.getElementById('options');
+			const nextBtn = document.getElementById('nextBtn');
+			const restartBtn = document.getElementById('restartBtn');
+			const scoreEl = document.getElementById('score');
+			const resultEl = document.getElementById('result');
+
+			function showQuestion(i){
+				const item = questions[i];
+				questionEl.textContent = (i+1) + '. ' + item.q;
+				optionsEl.innerHTML = '';
+				item.a.forEach((opt, idx) => {
+					const btn = document.createElement('button');
+					btn.className = 'option';
+					btn.textContent = opt;
+					btn.onclick = () => selectOption(idx, item.correct);
+					optionsEl.appendChild(btn);
+				});
+				answered = false;
+				resultEl.textContent = '';
+			}
+
+			function selectOption(idx, correct){
+				if(answered) return;
+				answered = true;
+				const buttons = optionsEl.querySelectorAll('.option');
+				buttons.forEach((b, i) => {
+					if(i === correct) b.classList.add('correct');
+					if(i === idx && i !== correct) b.classList.add('wrong');
+					b.disabled = true;
+				});
+				if(idx === correct){
+					score += 1;
+					scoreEl.textContent = 'Pontuação: ' + score;
+					resultEl.textContent = 'Correto!';
+				} else {
+					resultEl.textContent = 'Errado — resposta correta: ' + questions[current].a[correct];
+				}
+			}
+
+			nextBtn.addEventListener('click', () => {
+				if(!answered){ resultEl.textContent = 'Escolha uma opção antes de continuar.'; return; }
+				current += 1;
+				if(current >= questions.length){ resultEl.textContent = 'Quiz terminado! Pontuação final: ' + score; nextBtn.disabled = true; }
+				else showQuestion(current);
+			});
+
+			restartBtn.addEventListener('click', () => { current = 0; score = 0; scoreEl.textContent = 'Pontuação: 0'; nextBtn.disabled = false; showQuestion(0); });
+
+			// iniciar quiz
+			showQuestion(0);
+		</script>
+	</body>
+	</html>
+
